@@ -512,7 +512,8 @@ if (window.gsap) {
 
   // the object floats, leans toward the pointer, and spins faster under it
   const film = document.getElementById('film'), speed = document.getElementById('speed');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // owner's call (2026-12-04): runs even with reduced motion; the round pause button stops it
+  {
     gsap.to(film, { y: -14, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     const px = gsap.quickTo('#stageIn', 'x', { duration: 1.2, ease: 'power3' }), py = gsap.quickTo('#stageIn', 'y', { duration: 1.2, ease: 'power3' }),
           pr = gsap.quickTo('#stageIn', 'rotation', { duration: 1.2, ease: 'power3' });
@@ -525,7 +526,7 @@ if (window.gsap) {
     hero.addEventListener('pointerleave', () => { goal = 1; px(0); py(0); pr(0); });
     gsap.ticker.add(() => { const was = rate > 1.6; rate += (goal - rate) * .06; if (Math.abs(rate - film.playbackRate) > .01) film.playbackRate = rate;
       const now = rate > 1.6; if (now !== was) { hero.classList.toggle('fast', now); speed.textContent = speed.dataset[now ? 'fast' : 'slow']; } });
-  } else speed.remove();
+  }
   addEventListener('resize', () => { if (tl.progress() === 1) { T = place(); cards.forEach((c, i) => gsap.set(c, { x: T[i].x, y: T[i].y })); } });
   if (qs.has('t')) { tl.pause(+qs.get('t')); gsap.globalTimeline.getChildren(false, true, false).forEach(x => x !== tl && x.pause()); }
 }
