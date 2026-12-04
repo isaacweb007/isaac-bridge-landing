@@ -78,6 +78,23 @@ h1 mark::after{content:"";position:absolute;left:-.04em;right:.18em;bottom:.08em
 .corner{position:absolute;top:96px;z-index:2;font:600 12px/1 ui-monospace,'SF Mono',Menlo,monospace;letter-spacing:.08em;color:var(--muted)}
 .corner.l{left:max(48px,calc((100vw - 1312px) / 2 + 48px))}.corner.r{right:max(48px,calc((100vw - 1312px) / 2 + 48px))}
 .cursor{position:absolute;left:0;top:0;width:26px;height:30px;z-index:4;opacity:0;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.stats{margin-top:44px;display:flex;gap:12px}
+.stat{min-width:128px;padding:14px 18px 13px;border-radius:20px;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.8);
+  -webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 22px 44px -28px rgba(30,31,29,.4);transition:transform .5s var(--ease)}
+.stat:hover{transform:translateY(-4px)}
+.stat b{display:flex;font-size:40px;font-weight:900;letter-spacing:-.05em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat small{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.stat.live small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--y);box-shadow:0 0 0 0 rgba(255,200,0,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 7px rgba(255,200,0,0)}100%{box-shadow:0 0 0 0 rgba(255,200,0,0)}}
+.dg{display:inline-block;height:1.1em;overflow:hidden}
+.dg i{display:block;font-style:normal}
+.dg i span{display:block;height:1.1em}
+.speed{position:absolute;left:66%;top:96%;transform:translateX(-50%);z-index:1;display:flex;align-items:center;gap:8px;white-space:nowrap;
+  font:600 11.5px/1 ui-monospace,'SF Mono',Menlo,monospace;letter-spacing:.14em;color:var(--muted);transition:color .3s}
+.speed::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--y);animation:ping 2s infinite}
+.hero.fast .speed{color:var(--ink)}
+@media (hover:none){.speed{display:none}}
+.motion-paused .stat.live small::before,.motion-paused .speed::before{animation-play-state:paused}
 .pause{position:absolute;right:48px;bottom:40px;z-index:3;width:48px;height:48px;border-radius:999px;border:1.5px solid var(--ink);background:rgba(237,240,238,.6);
   display:grid;place-items:center;font-size:13px;font-weight:800;cursor:pointer;backdrop-filter:blur(8px)}
 .motion-paused .track,.motion-paused .caret{animation-play-state:paused}
@@ -213,6 +230,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid #383a36;padding-top:24px;disp
   .stage video{-webkit-mask-image:linear-gradient(0deg,transparent,#000 18%,#000 88%,transparent);mask-image:linear-gradient(0deg,transparent,#000 18%,#000 88%,transparent);-webkit-mask-composite:source-over;mask-composite:add}
   .card span{font-size:10px;padding:4px 1px 6px}
   .corner{top:84px}.corner.l{left:20px}.corner.r{display:none}
+  .stats{margin-top:30px;gap:8px;width:100%}.stat{flex:1;min-width:0;padding:12px 12px 11px;border-radius:16px}.stat b{font-size:30px}.stat small{font-size:11.5px}
   .sel-tag{font-size:10px;top:-26px}
   .pause{right:20px;bottom:auto;top:84px;width:40px;height:40px}
 
@@ -283,19 +301,20 @@ footer .copy{grid-column:1/-1;border-top:1px solid #383a36;padding-top:24px;disp
       <a class="card" href="work/moa.html"><img src="../media/moa/today-ko.webp" alt="MOA Today screen"><span>MOA</span></a>
       <a class="card" href="work/gateway.html"><img src="../media/gateway/z-key.webp" alt="The view from a Gateway bus window"><span>Gateway</span></a>
     </div>
-  </div></div>
+  </div><span class="speed" id="speed" aria-hidden="true" data-slow="Hover to spin faster" data-fast="Exploring · 2.4×">Hover to spin faster</span></div>
   <nav class="nav"><div class="wrap">
     <a class="logo" href="#"><img src="../media/brand/isaacbridge-horizontal.svg" alt="Isaac Bridge"></a>
     <div class="links"><a href="#work">Work</a><a href="#fields">Fields</a><a href="company.html">Company</a><a href="log.html">Build log</a></div>
     <div class="nr"><a class="lang" href="../index.html" hreflang="ko">KO <span>/</span> <b>EN</b></a><a class="btn sm" href="contact.html"><i><svg class="star"><use href="#st"/></svg></i>Discuss your project</a></div>
   </div></nav>
-  <span class="corner l">WEB · APP · BUSINESS SYSTEMS</span><span class="corner r">10 PROJECTS · 5 FIELDS</span>
+  <span class="corner l">WEB · APP · BUSINESS SYSTEMS</span><span class="corner r">11 PROJECTS · 5 FIELDS</span>
   <div class="wrap hero-body">
     <div class="sel" id="sel"><span class="sel-tag">H1 · Pretendard 900</span>
       <h1 id="title">Software that fits<br><mark>the work</mark>.</h1>
       <i class="hd tl"></i><i class="hd tr"></i><i class="hd bl"></i><i class="hd br" id="grip"></i></div>
     <p class="sub" id="sub">We build the web and mobile products your customers use, and the systems your team works with.</p>
     <div class="ctas" id="ctas"><a class="btn" href="contact.html"><i><svg class="star"><use href="#st"/></svg></i>Discuss your project</a><a class="tlink" href="#work">Explore the work →</a></div>
+    <div class="stats" id="stats"><a class="stat" href="#work"><b data-count="projects">11</b><small>Projects</small></a><a class="stat live" href="#work"><b data-count="live">5</b><small>Live or launched</small></a><a class="stat" href="#fields"><b data-count="fields">5</b><small>Fields</small></a></div>
   </div>
   <svg class="cursor" id="cursor" viewBox="0 0 26 30" aria-hidden="true"><path d="M2 2v22l6-6 4.5 9.5 4-2-4.5-9H20z" fill="#1E1F1D" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
   <button class="pause" id="pause" aria-label="Pause motion">II</button>
@@ -438,8 +457,8 @@ if (window.gsap) {
 
   // fan: [x, y, rotation] as shares of the stage; phones use a tighter arc that stays on screen
   const phone = matchMedia('(max-width:767px)').matches;
-  const FAN = phone ? [[.42, .78, -12], [.52, .72, -6], [.62, .70, 0], [.72, .72, 6], [.82, .78, 12]]
-                    : [[.27, .77, -14], [.40, .71, -7], [.53, .69, 0], [.66, .71, 7], [.79, .77, 14]];
+  const [mid, half] = phone ? [.62, .21] : [.53, .27], n = cards.length;
+  const FAN = cards.map((_, i) => { const u = n > 1 ? i / (n - 1) * 2 - 1 : 0; return [mid + u * half, .69 + u * u * .08, u * 14]; });
   const place = () => { const w = stage.offsetWidth, h = stage.offsetHeight;
     return FAN.map(([x, y, r]) => ({ x: (x - .66) * w, y: (y - .5) * h, r, peak: (.1 - .5) * h })); };
   let T = place();
@@ -480,6 +499,33 @@ if (window.gsap) {
     .to(chars, { visibility: 'visible', duration: .01, stagger: .9 / chars.length, ease: 'none' }, 'release')
     .from('#ctas > *', { opacity: 0, y: 18, scale: .9, duration: B, ease: 'back.out(2.4)', stagger: B / 2 }, 5)
     .to(caret, { opacity: 0, duration: .2 }, 6);
+  // stats: count what the page shows, so the numbers stay true when a project is added
+  const count = { projects: document.querySelectorAll('#work .cell').length,
+    live: [...document.querySelectorAll('#work .cell .tag')].filter(t => /운영 중|출시|Live|Launched/.test(t.textContent)).length,
+    fields: document.querySelectorAll('#fields .row').length };
+  const reels = [...document.querySelectorAll('[data-count]')].flatMap(b => { const v = String(count[b.dataset.count] || b.textContent);
+    b.setAttribute('aria-label', v); b.innerHTML = [...v].map(() => '<span class="dg" aria-hidden="true"><i>' + [...'0123456789'].map(d => `<span>${d}</span>`).join('') + '</i></span>').join('');
+    return [...b.querySelectorAll('.dg i')].map((r, k) => [r, +v[k]]); });
+  tl.from('.stat', { opacity: 0, y: 24, filter: 'blur(8px)', duration: B * 1.4, stagger: B / 3, clearProps: 'filter' }, 5.2)
+    .to(reels.map(r => r[0]), { yPercent: i => -reels[i][1] * 10, duration: 1.1, ease: 'expo.out', stagger: .08 }, 5.4)
+    .from('#speed', { opacity: 0, y: 8, duration: B }, 5.6);
+
+  // the object floats, leans toward the pointer, and spins faster under it
+  const film = document.getElementById('film'), speed = document.getElementById('speed');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.to(film, { y: -14, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    const px = gsap.quickTo('#stageIn', 'x', { duration: 1.2, ease: 'power3' }), py = gsap.quickTo('#stageIn', 'y', { duration: 1.2, ease: 'power3' }),
+          pr = gsap.quickTo('#stageIn', 'rotation', { duration: 1.2, ease: 'power3' });
+    let rate = 1, goal = 1;
+    hero.addEventListener('pointermove', e => {
+      const sx = e.clientX / innerWidth - .5, sy = e.clientY / innerHeight - .5; px(sx * -28); py(sy * -16); pr(sx * 2);
+      const r = film.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      goal = (x - .62) ** 2 / .09 + (y - .4) ** 2 / .12 < 1 ? 2.4 : 1;   // an oval over the object
+    });
+    hero.addEventListener('pointerleave', () => { goal = 1; px(0); py(0); pr(0); });
+    gsap.ticker.add(() => { const was = rate > 1.6; rate += (goal - rate) * .06; if (Math.abs(rate - film.playbackRate) > .01) film.playbackRate = rate;
+      const now = rate > 1.6; if (now !== was) { hero.classList.toggle('fast', now); speed.textContent = speed.dataset[now ? 'fast' : 'slow']; } });
+  } else speed.remove();
   addEventListener('resize', () => { if (tl.progress() === 1) { T = place(); cards.forEach((c, i) => gsap.set(c, { x: T[i].x, y: T[i].y })); } });
   if (qs.has('t')) { tl.pause(+qs.get('t')); gsap.globalTimeline.getChildren(false, true, false).forEach(x => x !== tl && x.pause()); }
 }
